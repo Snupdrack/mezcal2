@@ -1,0 +1,36 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  name        String
+  subtitle    String
+  description String
+  alcohol     String   @default("Consultar")
+  volume      String   @default("750 ml")
+  origin      String   @default("Mitla, Oaxaca")
+  category    String   // "embotellado", "granel", "crema"
+  image       String   @default("/mezcal-bottle.png")
+  featured    Boolean  @default(false)
+  fruit       String?  // Para cremas: "maracuyá", "tamarindo", etc.
+  order       Int      @default(0)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model AdminSession {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+}
